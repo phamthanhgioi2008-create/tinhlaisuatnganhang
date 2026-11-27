@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính lãi suất ngân hàng</title>
+</head>
+<body>
+    <script>
+        let tienGoc = parseFloat(prompt("Nhập vào số tiền vay (đồng):"));
+        let laiSuatNam = parseFloat(prompt("Nhập vào lãi suất (%/năm):"));
+        let soNam = parseFloat(prompt("Nhập vào số năm vay:"));
+        let khongHopLe =
+            isNaN(tienGoc) || tienGoc <= 0 ||
+            isNaN(laiSuatNam) || laiSuatNam <= 0 ||
+            isNaN(soNam) || soNam <= 0;
+        if (khongHopLe) {
+            alert("ERROR");
+        } else {
+            let tyLeLai = laiSuatNam / 100;
+            let tienLai = tienGoc * tyLeLai * soNam;
+            let tongPhaiTra = tienGoc + tienLai;
+
+            alert("Tổng tiền phải trả sau " + soNam + " năm là: " + tongPhaiTra + " đồng");
+        }
+    </script>
+</body>
+</html>
